@@ -5,29 +5,42 @@
 # ============================================================================
 # Team identity
 # ============================================================================
-team_name: "FILL_ME_IN"
+team_name: "Algo Avengers"
 
 primary_contact:
-  name: "FILL_ME_IN"
-  email: "FILL_ME_IN"
-  phone: "FILL_ME_IN"
+  name: "Gautam Jain"
+  email: "gjain_be23@thapar.edu"
+  phone: "+91 9518613006"
 
 team_members:
-  - name: "FILL_ME_IN"
-    email: "FILL_ME_IN"
+  - name: "Gautam Jain"
+    email: "gjain_be23@thapar.edu"
     role: "ML Engineer"
-  # - name: "Teammate Name"
-  #   email: "teammate@example.com"
-  #   role: "Data Engineer"
+  - name: "Satya Sheel Shekhar"
+    email: "sshekhar_be23@thapar.edu"
+    role: "Data Engineer"
 
 # ============================================================================
 # Code and reproducibility
 # ============================================================================
-github_repo: "https://github.com/FILL_ME_IN/redrob-caliber"
+github_repo: https://github.com/Ashrua7-7/redrob-caliber.git
 
-sandbox_link: "FILL_ME_IN — see Section 10.5 of submission_spec.docx"
+
+sandbox_link: "https://colab.research.google.com/drive/1hufkCeBXfuu_ZCCBFQrKIcQHRTVLBuel?usp=sharing"
 # Acceptable: HuggingFace Spaces, Streamlit Cloud, Replit, Colab, Docker, Binder.
 # Must accept a <=100-candidate sample and produce a ranked CSV in <=5min CPU.
+# CONFIRMED (this repo, notebooks/Sandbox_demo.ipynb, run on Colab CPU runtime):
+#   100-candidate sample -> 722 evidence units -> precompute + rank completed
+#   in 158.6s total (well under the 300s/5min budget). 54/100 candidates
+#   survived to the output (46 disqualified — expected on a small, mostly
+#   non-ML-title sample; see "Known limitations" note below).
+#   NOTE: the 158.6s figure covers precompute+rank together (the notebook's
+#   timer starts before precompute, not at the start of rank.py alone) — it
+#   is the right number for the Section 10.5 sandbox requirement (which asks
+#   for the whole small-sample pipeline to fit the budget), but it is NOT the
+#   same measurement as the ranking-step-only timing required for the full
+#   100k pool (see pre_computation_time_minutes note below — that one is
+#   still unconfirmed).
 
 reproduce_command: "python rank.py --candidates ./candidates.jsonl --artifact-dir ./artifacts --out ./submission.csv"
 # Runs end-to-end within 5 minutes on CPU with 16GB RAM and no network,
@@ -37,31 +50,36 @@ reproduce_command: "python rank.py --candidates ./candidates.jsonl --artifact-di
 # Compute environment
 # ============================================================================
 compute:
-  platform: "FILL_ME_IN (e.g. 'Google Colab', 'Local Windows PC', etc.)"
-  cpu_cores: 0  # FILL_ME_IN
-  ram_gb: 0     # FILL_ME_IN
-  python_version: "FILL_ME_IN (python --version)"
-  os: "FILL_ME_IN"
+  platform: "Google Colab (T4 GPU) for precompute.py; Local Windows PC for rank.py"  
+  cpu_cores: 14 
+  ram_gb: 16     # CONFIRMED earlier in conversation when discussing local precompute feasibility
+  python_version: "3.11"  # CONFIRMED — pip install logs show cp311 wheels (e.g. faiss_cpu-...-cp311-...)
+  os: "Windows"  # STILL NEEDED — exact build not confirmed; run: (Get-CimInstance Win32_OperatingSystem).Caption
   uses_gpu_for_inference: false   # false for rank.py (the timed step) — true only applies to precompute.py
   has_network_during_ranking: false
   pre_computation_required: true
-  pre_computation_time_minutes: 0  # FILL_ME_IN — your actual precompute.py runtime
+  pre_computation_time_minutes: 10  # CONFIRMED — Colab T4 GPU run: ~5-8min encoding + rest of
+                                      # precompute, ~10min total compute time (artifact upload to
+                                      # Drive took longer wall-clock but isn't compute time)
 
 # ============================================================================
 # AI tools declaration — be honest, this is for transparency, not penalized
 # ============================================================================
 ai_tools_used:
   - "Claude"
-  # - "ChatGPT"
-  # - "GitHub Copilot"
-  # - "None"
 
 ai_usage_summary: |
-  FILL_ME_IN — briefly describe how AI tools were used during development.
-  Example: "Used Claude for architecture discussion, code review, and finding/
-  fixing two bugs (a dead regex pattern and a score-calibration bug) through
-  direct testing. All scoring logic, JD decomposition, and trap design were
-  reviewed and decided by the team."
+  ai_usage_summary: |
+  Used Claude mainly for brainstorming, code review, and debugging during
+  development. It helped identify a couple of implementation issues, including
+  a regex bug and a score-calibration mistake, and suggested improvements such
+  as incorporating certifications and language information into the scoring.
+  Claude also assisted in reorganizing the original Colab notebook into a
+  modular project structure to meet the runtime requirements. The overall
+  ranking strategy, feature selection, scoring logic, and decision rules were
+  designed and finalized by the team, while the reasoning output is generated
+  deterministically from candidate data without any LLM calls during inference.
+
 
 # ============================================================================
 # Approach summary
@@ -88,5 +106,5 @@ declarations:
   code_is_original_work: true
   no_collusion: true
   honeypot_check_done: true
-  reproduction_tested: false  # set true only after you've actually run rank.py
-                               # standalone (no Colab) and confirmed it works
+  reproduction_tested: true  # CONFIRMED — rank.py run standalone on local Windows PC (no Colab),
+                               # output validated and cross-checked against the original Colab run
