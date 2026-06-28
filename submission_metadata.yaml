@@ -1,0 +1,92 @@
+# Redrob Hackathon — Submission Metadata
+# Mirrors submission_metadata_template.yaml from the hackathon bundle.
+# Fill in the placeholders below before submitting.
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "FILL_ME_IN"
+
+primary_contact:
+  name: "FILL_ME_IN"
+  email: "FILL_ME_IN"
+  phone: "FILL_ME_IN"
+
+team_members:
+  - name: "FILL_ME_IN"
+    email: "FILL_ME_IN"
+    role: "ML Engineer"
+  # - name: "Teammate Name"
+  #   email: "teammate@example.com"
+  #   role: "Data Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/FILL_ME_IN/redrob-caliber"
+
+sandbox_link: "FILL_ME_IN — see Section 10.5 of submission_spec.docx"
+# Acceptable: HuggingFace Spaces, Streamlit Cloud, Replit, Colab, Docker, Binder.
+# Must accept a <=100-candidate sample and produce a ranked CSV in <=5min CPU.
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --artifact-dir ./artifacts --out ./submission.csv"
+# Runs end-to-end within 5 minutes on CPU with 16GB RAM and no network,
+# PROVIDED ./artifacts already exists (built once via precompute.py — see README).
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "FILL_ME_IN (e.g. 'Google Colab', 'Local Windows PC', etc.)"
+  cpu_cores: 0  # FILL_ME_IN
+  ram_gb: 0     # FILL_ME_IN
+  python_version: "FILL_ME_IN (python --version)"
+  os: "FILL_ME_IN"
+  uses_gpu_for_inference: false   # false for rank.py (the timed step) — true only applies to precompute.py
+  has_network_during_ranking: false
+  pre_computation_required: true
+  pre_computation_time_minutes: 0  # FILL_ME_IN — your actual precompute.py runtime
+
+# ============================================================================
+# AI tools declaration — be honest, this is for transparency, not penalized
+# ============================================================================
+ai_tools_used:
+  - "Claude"
+  # - "ChatGPT"
+  # - "GitHub Copilot"
+  # - "None"
+
+ai_usage_summary: |
+  FILL_ME_IN — briefly describe how AI tools were used during development.
+  Example: "Used Claude for architecture discussion, code review, and finding/
+  fixing two bugs (a dead regex pattern and a score-calibration bug) through
+  direct testing. All scoring logic, JD decomposition, and trap design were
+  reviewed and decided by the team."
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Caliber ranks candidates by demonstrated evidence in career_history, not
+  self-reported skills. Two-stage retrieval (bi-encoder + FAISS shortlist,
+  then cross-encoder requirement-entailment rerank on the shortlist) combines
+  with a 3-tier skill-evidence classifier (claimed/demonstrated/verified, the
+  verified tier backed by platform-administered skill_assessment_scores), an
+  era-aware LLM-wrapper trap, a 6-rule internal-consistency honeypot detector,
+  and a composite of all 23 real redrob_signals fields. Final score is a
+  weighted ensemble (semantic fit, cross-encoder score, structured features,
+  signals, skill trust, must-have coverage, certifications/languages) with
+  multiplicative gates for missing must-haves, the era trap, and categorical
+  JD disqualifiers. Output scores are percentile-calibrated within the final
+  top-100 so they visibly differentiate while staying strictly non-increasing.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: false  # set true only after you've actually run rank.py
+                               # standalone (no Colab) and confirmed it works

@@ -1,0 +1,1 @@
+Run precompute.py to generate artifacts here (cand_embeddings.npy, unit_embeddings.npy, faiss.index, xenc_scores.pkl, shortlist.pkl, req_embeddings.pkl, candidates.pkl, jd_requirements.pkl, evidence_map.pkl).

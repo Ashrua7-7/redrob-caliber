@@ -1,0 +1,15 @@
+# Full set — needed for precompute.py (embedding + cross-encoder models)
+sentence-transformers==2.7.0
+faiss-cpu
+numpy
+scipy
+pandas
+
+# torch is a sentence-transformers dependency. CPU build is sufficient for
+# rank.py's needs; precompute.py can use a CUDA build if you have a GPU —
+# see https://pytorch.org/get-started/locally/ for the right index URL.
+torch
+
+# rank.py itself only needs: numpy, faiss-cpu, and the standard library
+# (csv, json, pickle, argparse) — it never imports sentence-transformers or
+# torch, by design, so it has no GPU/model dependency during the timed step.

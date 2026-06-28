@@ -1,0 +1,20 @@
+# Large input data — too big to commit, reference in README instead
+candidates.jsonl
+*.jsonl.gz
+
+# Precomputed artifacts — large binary files. Per submission_spec Section 10.3,
+# you can commit these OR commit just the script that produces them (precompute.py
+# is already committed). If your repo host has size limits, .gitignore these and
+# rely on precompute.py + a documented download link instead.
+artifacts/*.npy
+artifacts/*.index
+artifacts/*.pkl
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS noise
+.DS_Store
